@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15233c">
+  <title>FluentAct — Efficient Action Continuations for Asynchronous Vision-Language-Action Control</title>
+  <meta name="description" content="FluentAct combines behavior context, ordered Haar generation, and offline continuation preference learning for asynchronous vision-language-action control.">
+  <meta name="author" content="Shuo Bao, Ming Shang, Yuchen Huang, Hongjin Niu, Han Yu, Yilong Qiu, Yifan Wang, Shuo Tian, Jiangtao Wang, Hongyu Wang, Xinzhou Wang, Fuchun Sun">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://shuobao214.github.io/FluentAct/">
+  <meta property="og:url" content="https://shuobao214.github.io/FluentAct/">
+  <meta property="og:image" content="https://shuobao214.github.io/FluentAct/static/images/social-preview.png">
+  <meta property="og:image:alt" content="FluentAct — efficient action continuations for asynchronous robot control">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="FluentAct: Efficient Action Continuations for Asynchronous Vision-Language-Action Control">
+  <meta property="og:description" content="Learning action continuations that account for ongoing robot execution, with two action-expert evaluations per chunk.">
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fluentact.css">
+  <script src="static/js/fluentact.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="site-nav page-width" aria-label="Main navigation">
+      <a class="home-link" href="https://shuobao214.github.io/">
+        <span aria-hidden="true">←</span> Back to Shuobao
+      </a>
+      <div class="nav-links">
+        <a href="#demos">Demos</a>
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="publication-hero page-width" aria-labelledby="paper-title">
+      <p class="eyebrow"><span class="accent-line" aria-hidden="true"></span> Vision-language-action control</p>
+      <h1 id="paper-title"><span class="project-name">Fluent<span>Act</span></span><span class="title-colon">:</span>
+        <span class="publication-subtitle">Efficient Action Continuations for<br class="desktop-break"> Asynchronous Vision-Language-Action Control</span>
+      </h1>
+
+      <!-- Author metadata: keep this block synchronized with the final manuscript. -->
+      <div class="publication-authors" aria-label="Authors">
+        <span><a href="https://shuobao214.github.io/">Shuo Bao</a><sup>1</sup></span>
+        <span>Ming Shang<sup>2</sup></span>
+        <span>Yuchen Huang<sup>3</sup></span>
+        <span>Hongjin Niu<sup>4</sup></span>
+        <span>Han Yu<sup>5</sup></span>
+        <span>Yilong Qiu<sup>5</sup></span>
+        <span>Yifan Wang<sup>6</sup></span>
+        <span>Shuo Tian<sup>7</sup></span>
+        <span>Jiangtao Wang<sup>8</sup></span>
+        <span>Hongyu Wang<sup>9</sup></span>
+        <span>Xinzhou Wang<sup>10,*</sup></span>
+        <span>Fuchun Sun<sup>11,*</sup></span>
+      </div>
+      <div class="publication-affiliations" aria-label="Affiliations">
+        <span><sup>1</sup> Peking University</span>
+        <span><sup>2</sup> Beihang University</span>
+        <span><sup>3</sup> University of Science and Technology Beijing</span>
+        <span><sup>4</sup> Xi'an Jiaotong University</span>
+        <span><sup>5</sup> Beijing Institute of Technology</span>
+        <span><sup>6</sup> Harbin Institute of Technology</span>
+        <span><sup>7</sup> Beijing University of Chemical Technology</span>
+        <span><sup>8</sup> Monash University</span>
+        <span><sup>9</sup> Robot Forge</span>
+        <span><sup>10</sup> Tongji University</span>
+        <span><sup>11</sup> Tsinghua University</span>
+      </div>
+      <p class="author-note">* Corresponding authors</p>
+
+      <div class="hero-actions">
+        <a class="action-link action-primary" href="#demos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6Z"/></svg> Watch demonstrations</a>
+        <a class="action-link action-secondary" href="#method">Explore the method <span aria-hidden="true">↗</span></a>
+      </div>
+      <!-- PUBLIC RESOURCES: insert verified public links here, then remove hidden.
+           Do not link anonymous review manuscripts or unpublished internal assets. -->
+      <div id="paper-resources" class="publication-resources" hidden></div>
+      <p class="hero-summary">Learning what to do next, while the robot is already moving.</p>
+    </section>
+
+    <section id="demos" class="section-block demos-section" aria-labelledby="demos-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <p class="section-kicker">Real-world demonstrations</p>
+          <h2 id="demos-title">Manipulation in the real world.</h2>
+          <p class="section-intro">Selected manipulation demonstrations. Select a video to play.</p>
+        </div>
+        <div class="demo-grid">
+          <figure class="demo-item">
+            <div class="video-frame"><video controls playsinline preload="none" poster="static/images/apple_bowl.webp" aria-label="Apple and bowl manipulation demonstration"><source src="static/videos/apple_bowl.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/apple_bowl.mp4">Open the apple and bowl demonstration.</a></video></div>
+            <figcaption><span class="demo-index">01</span><h3>Apple &amp; bowl</h3></figcaption>
+          </figure>
+          <figure class="demo-item">
+            <div class="video-frame"><video controls playsinline preload="none" poster="static/images/bottles_can.webp" aria-label="Bottle and cans manipulation demonstration"><source src="static/videos/bottles_can.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/bottles_can.mp4">Open the bottle and cans demonstration.</a></video></div>
+            <figcaption><span class="demo-index">02</span><h3>Bottle &amp; cans</h3></figcaption>
+          </figure>
+          <figure class="demo-item">
+            <div class="video-frame"><video controls playsinline preload="none" poster="static/images/towel_basket.webp" aria-label="Towel and basket manipulation demonstration"><source src="static/videos/towel_basket.mp4" type="video/mp4">Your browser does not support embedded video. <a href="static/videos/towel_basket.mp4">Open the towel and basket demonstration.</a></video></div>
+            <figcaption><span class="demo-index">03</span><h3>Towel &amp; basket</h3></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section-block overview-section" aria-labelledby="overview-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <p class="section-kicker">Overview</p>
+          <h2 id="overview-title">The robot keeps moving during inference.</h2>
+        </div>
+        <div class="overview-copy prose">
+          <p>Asynchronous VLA policies predict the next action chunk while the robot continues executing committed commands. The robot therefore moves between the observation that triggers a request and the moment the new chunk takes control. A continuation can reach toward the right target yet introduce an abrupt command change at this handoff.</p>
+          <p><strong>FluentAct generates continuations conditioned on this ongoing execution.</strong> Instruction-aware history and retrieved memory provide task context, a latent rollout summarizes the committed prefix, and an ordered Haar generator produces the next chunk in two action-expert evaluations. Offline preference learning teaches the policy to favor candidates with lower command jump and trend mismatch at handoff.</p>
+        </div>
+        <figure class="paper-figure teaser-figure">
+          <a class="figure-zoom" href="static/images/teaser.png" data-lightbox data-caption="Asynchronous action handoffs in vanilla VLA and FluentAct." aria-label="Enlarge the asynchronous handoff overview figure">
+            <picture><source srcset="static/images/teaser.webp" type="image/webp"><img src="static/images/teaser.png" width="2663" height="1806" alt="Vanilla VLA can mismatch the outgoing command at handoff. FluentAct learns from lower-cost and higher-cost continuations offline, then generates a continuation using the committed action prefix online." fetchpriority="high" decoding="async"></picture>
+            <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg> Enlarge</span>
+          </a>
+          <figcaption><strong>From independent chunks to execution-aware continuations.</strong> Candidates share the same request and committed prefix during training; deployment generates the continuation directly, without online candidate ranking.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="method" class="section-block method-section" aria-labelledby="method-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <p class="section-kicker">Method</p>
+          <h2 id="method-title">Context, generation, and continuation learning.</h2>
+          <p class="section-intro">Three components connect task understanding to the commands that will be executed next.</p>
+        </div>
+        <ol class="method-steps">
+          <li>
+            <span class="step-number" aria-hidden="true">01</span>
+            <div><h3>Build the handoff context</h3><p>The instruction guides visual evidence aggregation. Behavior history, retrieved memory, and a latent rollout of committed commands describe the task and the outgoing motion.</p></div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">02</span>
+            <div><h3>Generate in two evaluations</h3><p>A shared action expert predicts pairwise Haar averages, then conditional differences. The inverse Haar transform reconstructs the action chunk from both groups.</p></div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">03</span>
+            <div><h3>Learn continuation preferences offline</h3><p>A frozen reference samples alternatives under shared conditioning. A reference-relative flow-energy objective learns their command-continuity preferences, alongside demonstration replay.</p></div>
+          </li>
+        </ol>
+        <figure class="paper-figure method-figure">
+          <a class="figure-zoom" href="static/images/method.png" data-lightbox data-caption="FluentAct architecture and offline continuation preference learning." aria-label="Enlarge the FluentAct architecture figure">
+            <picture><source srcset="static/images/method.webp" type="image/webp"><img src="static/images/method.png" width="4186" height="2409" alt="FluentAct architecture: instruction-aware behavior encoding and memory, committed-prefix latent rollout, an ordered two-stage Haar generator, and offline flow-energy preference learning." loading="lazy" decoding="async"></picture>
+            <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg> Enlarge</span>
+          </a>
+          <figcaption><strong>FluentAct framework.</strong> The action generator uses task and handoff context at deployment. Candidate generation, ranking, and preference optimization take place during offline training.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" class="section-block results-section" aria-labelledby="results-title">
+      <div class="page-width">
+        <div class="section-heading">
+          <p class="section-kicker">Selected results</p>
+          <h2 id="results-title">Task completion and generation efficiency.</h2>
+          <p class="section-intro">Evaluation spans long-horizon tasks, challenging manipulation, and real robots.</p>
+        </div>
+        <div class="benchmark-grid">
+          <article class="benchmark-result">
+            <p class="benchmark-label">CALVIN</p>
+            <p class="benchmark-value">4.52<span> / 5</span></p>
+            <h3>Average sequence length</h3>
+            <p>Long-horizon language-conditioned manipulation.</p>
+          </article>
+          <article class="benchmark-result">
+            <p class="benchmark-label">RoboTwin 2.0 Hard</p>
+            <p class="benchmark-value">65.8<span>%</span></p>
+            <h3>Mean task success</h3>
+            <p><strong>+5.4 percentage points</strong> over BehaviorVLA (60.4%).</p>
+          </article>
+          <article class="benchmark-result">
+            <p class="benchmark-label">Six real-world tasks</p>
+            <p class="benchmark-value">69.3<span>%</span></p>
+            <h3>Mean task success</h3>
+            <p><strong>+9.1 percentage points</strong> over BehaviorVLA (60.2%).</p>
+          </article>
+        </div>
+        <div class="efficiency-study">
+          <div class="efficiency-copy">
+            <p class="section-kicker">Measured runtime</p>
+            <h3>Two expert evaluations per continuation.</h3>
+            <p>In unpaced LIBERO simulation on an RTX 4090, FluentAct has a median request-to-handoff latency of <strong>153 ms</strong>, compared with <strong>227 ms</strong> for native π<sub>0.5</sub>.</p>
+            <p class="measurement-note">Request-to-handoff timing · median · lower is better</p>
+          </div>
+          <div class="latency-comparison" role="img" aria-label="Median request-to-handoff latency on an RTX 4090 in unpaced LIBERO simulation: native pi 0.5, 227 milliseconds; FluentAct, 153 milliseconds; reported reduction, 32.5 percent.">
+            <div class="latency-row"><div class="latency-label"><span>Native π<sub>0.5</sub></span><span>227 ms</span></div><div class="latency-track"><span class="latency-bar baseline-bar"></span></div></div>
+            <div class="latency-row"><div class="latency-label"><strong>FluentAct</strong><strong>153 ms</strong></div><div class="latency-track"><span class="latency-bar fluentact-bar"></span></div></div>
+            <p class="latency-delta">32.5% lower median latency</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Citation metadata: update this project citation when the public paper record is available. -->
+    <section id="citation" class="section-block citation-section" aria-labelledby="citation-title">
+      <div class="page-width">
+        <div class="citation-heading"><div><p class="section-kicker">Reference</p><h2 id="citation-title">Cite this project</h2></div><button class="copy-citation" type="button" data-copy-citation hidden>Copy BibTeX</button></div>
+        <pre class="citation-block"><code id="citation-text">@misc{bao2026fluentact,
+  title  = {FluentAct: Efficient Action Continuations for
+            Asynchronous Vision-Language-Action Control},
+  author = {Bao, Shuo and Shang, Ming and Huang, Yuchen and
+            Niu, Hongjin and Yu, Han and Qiu, Yilong and
+            Wang, Yifan and Tian, Shuo and Wang, Jiangtao and
+            Wang, Hongyu and Wang, Xinzhou and Sun, Fuchun},
+  year   = {2026},
+  url    = {https://shuobao214.github.io/FluentAct/}
+}</code></pre>
+        <span id="copy-status" class="visually-hidden" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-inner">
+      <a class="footer-brand" href="#paper-title">FluentAct<span aria-hidden="true"> ↗</span></a>
+      <div class="footer-credits"><p>Website adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> and <a href="https://nerfies.github.io/">Nerfies</a>.</p><p>Template and website modifications: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Research materials retain their respective licenses.</p></div>
+    </div>
+  </footer>
+
+  <dialog class="image-dialog" aria-labelledby="image-dialog-caption">
+    <div class="image-dialog-toolbar"><p id="image-dialog-caption"></p><button type="button" class="dialog-close" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div>
+    <div class="image-dialog-content"><img alt=""></div>
+    <p class="dialog-hint">Scroll to inspect the figure. Press Esc to close.</p>
+  </dialog>
+</body>
+</html>
