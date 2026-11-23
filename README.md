@@ -15,7 +15,7 @@ Open `index.html`, or serve this directory with `python -m http.server 8765`. No
 - `static/images/`: original manuscript figures plus WebP display copies, video posters, favicon.
 - `static/videos/`: three web-ready MP4 demonstrations. Videos use native controls and load only when requested; none autoplay.
 
-The `paper-resources` element is intentionally empty and hidden. Add the public manuscript and arXiv links when available, then remove `hidden`. The visible `@misc` entry cites the project page; update it when a public paper record is available.
+The `paper-resources` row links to the author-provided manuscript and supplement in `static/papers/`, and to the demonstration videos. The current manuscript is the submission version. Replace these PDFs with the public author version when ready. arXiv and Code remain clearly marked as coming soon until their actual public URLs are available; this website repository is not the research implementation. The visible `@misc` entry cites the project page; update it when a public paper record is available.
 
 ## Deployment
 
