@@ -15,7 +15,7 @@ Open `index.html`, or serve this directory with `python -m http.server 8765`. No
 - `static/images/`: original manuscript figures plus WebP display copies, video posters, favicon.
 - `static/videos/`: three web-ready MP4 demonstrations. Videos use native controls and load only when requested; none autoplay.
 
-The resource row links to the non-anonymous paper, the public arXiv record (2608.13924), and the supplementary PDF. The research code is marked as forthcoming. The video selector plays the three local MP4 files. The front page lists all eleven affiliations. The results explorer and action-handoff walkthrough support keyboard selection. The downloadable font licenses are included under `static/fonts/`.
+The resource row links to the non-anonymous paper, the public arXiv record (2608.13924), and the supplementary PDF. The research code is marked as forthcoming. The front page lists all eleven affiliations. The abstract ends with a diagram of action handoff. Each video has its own player, and the results explorer supports keyboard selection. Font licenses are included under `static/fonts/`.
 
 ## Deployment
 

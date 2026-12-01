@@ -25,8 +25,6 @@
   <link rel="stylesheet" href="static/css/sight-hero.css">
   <link rel="stylesheet" href="static/css/sight-citation.css">
   <script src="static/js/results.js" defer></script>
-  <script src="static/js/handoff.js" defer></script>
-  <script src="static/js/demo-viewer.js" defer></script>
   <script src="static/js/fluentact.js" defer></script>
 </head>
 <body>
@@ -35,7 +33,7 @@
     <div class="fa-page-wrap fa-nav-inner">
       <a class="fa-nav-brand" href="#overview"><img src="static/images/fluentact-icon.svg" alt="" width="32" height="32">FluentAct</a>
       <nav class="nav-links" aria-label="Project navigation">
-        <a href="#overview">Overview</a><a href="#abstract">Abstract</a><a href="#demos">Demos</a><a href="#method">How it works</a><a href="#results">Results</a><a href="#citation">Citation</a>
+        <a href="#overview">Overview</a><a href="#abstract">Abstract</a><a href="#demos">Videos</a><a href="#method">How it works</a><a href="#results">Results</a><a href="#citation">Citation</a>
       </nav>
     </div>
   </header>
@@ -78,87 +76,41 @@
     </section>
 
     <section id="abstract" class="section-block abstract-section" aria-labelledby="abstract-title">
-      <div class="page-width">
-        <header class="section-heading"><h2 id="abstract-title">Abstract</h2></header>
+      <div class="page-width reading-column">
+        <h2 id="abstract-title">Abstract</h2>
         <div class="abstract-text">
           <p>Asynchronous vision-language-action (VLA) policies generate new action chunks while robots continue executing committed commands. Because the robot moves during inference, a chunk generated from an earlier observation can introduce abrupt command changes at handoff. To address this problem, we introduce FluentAct, a framework for efficient action continuation that improves command continuity at handoff.</p>
           <p>Instruction-aware history and retrieved memory provide task context, while a latent rollout of committed actions constructs the handoff context. An ordered Haar generator predicts pairwise averages and conditional differences with two forward evaluations of a shared action expert. During offline training, a frozen reference samples candidates under the same request and committed prefix. We rank these candidates by command continuity and train the policy with a reference-relative flow-energy objective. The trained policy generates continuations directly without online candidate ranking.</p>
           <p>FluentAct improves task completion over BehaviorVLA on CALVIN, RoboTwin 2.0 Hard, and six real-world manipulation tasks, achieving a CALVIN average sequence length of 4.52. On LIBERO, it achieves 99.1% success and reduces handoff command jump and trend mismatch by 21.3% and 20.7%, respectively, relative to the variant without preference training. In a separate timing study in unpaced LIBERO simulation on an RTX 4090, its median request-to-handoff latency is 153 ms, 32.5% lower than native π<sub>0.5</sub>.</p>
         </div>
-      </div>
-    </section>
-
-    <section id="handoff" class="section-block handoff-section" aria-labelledby="overview-title">
-      <div class="page-width">
-        <div class="section-heading">
-          <p class="section-kicker">Action handoff</p>
-          <h2 id="overview-title">What happens at handoff?</h2>
-          <p class="section-intro">The robot continues executing commands while the policy predicts its next chunk. FluentAct conditions that prediction on the commands the robot will execute before handoff.</p>
-        </div>
-        <div class="handoff">
-          <div class="handoff-tabs" role="tablist" aria-label="Handoff stages" hidden>
-            <button type="button" class="handoff-tab" role="tab" id="tab-request" data-phase="request" aria-controls="panel-request">Request</button>
-            <button type="button" class="handoff-tab" role="tab" id="tab-inference" data-phase="inference" aria-controls="panel-inference">During inference</button>
-            <button type="button" class="handoff-tab" role="tab" id="tab-handoff" data-phase="handoff" aria-controls="panel-handoff">Handoff</button>
+        <figure id="handoff" class="handoff">
+          <div class="handoff-chart" aria-hidden="true">
+            <div class="handoff-axis"><span>Request</span><span>Handoff</span></div>
+            <span class="handoff-lane-label">Robot</span>
+            <div class="handoff-lane"><strong class="outgoing">Committed commands</strong><strong class="incoming">New chunk</strong></div>
+            <span class="handoff-lane-label">Policy</span>
+            <div class="handoff-lane"><strong class="generating">Generate continuation</strong></div>
           </div>
-          <div class="handoff-body">
-            <div class="handoff-chart" role="img" aria-label="From request to handoff, the robot executes committed commands while the policy generates a new chunk. At handoff, the robot starts executing the new chunk.">
-              <div class="handoff-axis"><span>Request</span><span>Handoff</span></div>
-              <span class="handoff-lane-label">Robot</span>
-              <div class="handoff-lane"><strong class="outgoing">Committed commands</strong><strong class="incoming">New chunk</strong></div>
-              <span class="handoff-lane-label">Policy</span>
-              <div class="handoff-lane"><strong class="generating">Generate continuation</strong></div>
-            </div>
-            <div class="handoff-panels">
-              <div class="handoff-panel" id="panel-request">
-                <h3>The policy receives an observation</h3>
-                <p>The current chunk still has commands queued for execution when the policy receives the observation and starts generating the next chunk.</p>
-              </div>
-              <div class="handoff-panel" id="panel-inference">
-                <h3>The robot executes the committed prefix</h3>
-                <p>As those commands execute, FluentAct rolls the prefix through its history model. The resulting latent state conditions the incoming action chunk.</p>
-              </div>
-              <div class="handoff-panel" id="panel-handoff">
-                <h3>The new chunk takes control</h3>
-                <p>The first incoming command meets the final outgoing one. During training, FluentAct prefers continuations with a smaller command jump and a closer match to the outgoing trend.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
+          <figcaption>During inference, the robot executes its committed commands while FluentAct uses them to generate the next action chunk. At handoff, the robot switches to the new chunk.</figcaption>
+        </figure>
       </div>
     </section>
 
     <section id="demos" class="section-block demos-section" aria-labelledby="demos-title">
       <div class="page-width">
-        <div class="section-heading"><h2 id="demos-title">Interactive Demos</h2><p class="section-intro">Select a task to watch the recorded dual-arm manipulation.</p></div>
-        <div class="demo-workspace">
-          <div class="demo-library">
-            <h3 id="demo-task-heading">Recorded tasks</h3>
-            <div class="demo-clips" role="group" aria-labelledby="demo-task-heading">
-              <a class="demo-clip" href="static/videos/apple_bowl.mp4" data-caption="Place an apple into a bowl." aria-controls="demo-film" aria-current="true">
-                <img src="static/images/apple_bowl.webp" width="96" height="72" alt="" loading="lazy" decoding="async">
-                <span class="demo-clip-title">Apple &amp; bowl</span>
-                <time datetime="PT24S">0:24</time>
-              </a>
-              <a class="demo-clip" href="static/videos/bottles_can.mp4" data-caption="Arrange bottles and a can." aria-controls="demo-film">
-                <img src="static/images/bottles_can.webp" width="96" height="72" alt="" loading="lazy" decoding="async">
-                <span class="demo-clip-title">Bottles &amp; can</span>
-                <time datetime="PT27S">0:27</time>
-              </a>
-              <a class="demo-clip" href="static/videos/towel_basket.mp4" data-caption="Place a towel into a basket." aria-controls="demo-film">
-                <img src="static/images/towel_basket.webp" width="96" height="72" alt="" loading="lazy" decoding="async">
-                <span class="demo-clip-title">Towel &amp; basket</span>
-                <time datetime="PT29S">0:29</time>
-              </a>
-            </div>
-          </div>
-          <figure class="demo-monitor">
-            <figcaption class="demo-caption">
-              <span id="demo-instruction" data-demo-caption aria-live="polite">Place an apple into a bowl.</span>
-              <a class="demo-file" href="static/videos/apple_bowl.mp4" target="_blank" rel="noopener">Open video</a>
-            </figcaption>
-            <video id="demo-film" aria-labelledby="demo-instruction" src="static/videos/apple_bowl.mp4" poster="static/images/apple_bowl.webp" controls playsinline preload="none" width="640" height="480"></video>
+        <div class="section-heading"><h2 id="demos-title">Videos</h2></div>
+        <div class="task-videos">
+          <figure class="task-video">
+            <video id="demo-film" aria-labelledby="apple-bowl-task" src="static/videos/apple_bowl.mp4" poster="static/images/apple_bowl.webp" controls playsinline preload="none" width="640" height="480"></video>
+            <figcaption id="apple-bowl-task">Place an apple into a bowl.</figcaption>
+          </figure>
+          <figure class="task-video">
+            <video aria-labelledby="bottles-can-task" src="static/videos/bottles_can.mp4" poster="static/images/bottles_can.webp" controls playsinline preload="none" width="640" height="480"></video>
+            <figcaption id="bottles-can-task">Arrange bottles and a can.</figcaption>
+          </figure>
+          <figure class="task-video">
+            <video aria-labelledby="towel-basket-task" src="static/videos/towel_basket.mp4" poster="static/images/towel_basket.webp" controls playsinline preload="none" width="640" height="480"></video>
+            <figcaption id="towel-basket-task">Place a towel into a basket.</figcaption>
           </figure>
         </div>
       </div>
