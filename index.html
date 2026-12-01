@@ -35,7 +35,7 @@
     <div class="fa-page-wrap fa-nav-inner">
       <a class="fa-nav-brand" href="#overview"><img src="static/images/fluentact-icon.svg" alt="" width="32" height="32">FluentAct</a>
       <nav class="nav-links" aria-label="Project navigation">
-        <a href="#overview">Overview</a><a href="#handoff">Action handoff</a><a href="#demos">Demos</a><a href="#method">How it works</a><a href="#results">Results</a><a href="#citation">Citation</a>
+        <a href="#overview">Overview</a><a href="#abstract">Abstract</a><a href="#demos">Demos</a><a href="#method">How it works</a><a href="#results">Results</a><a href="#citation">Citation</a>
       </nav>
     </div>
   </header>
@@ -77,6 +77,17 @@
       </div>
     </section>
 
+    <section id="abstract" class="section-block abstract-section" aria-labelledby="abstract-title">
+      <div class="page-width">
+        <header class="section-heading"><h2 id="abstract-title">Abstract</h2></header>
+        <div class="abstract-text">
+          <p>Asynchronous vision-language-action (VLA) policies generate new action chunks while robots continue executing committed commands. Because the robot moves during inference, a chunk generated from an earlier observation can introduce abrupt command changes at handoff. To address this problem, we introduce FluentAct, a framework for efficient action continuation that improves command continuity at handoff.</p>
+          <p>Instruction-aware history and retrieved memory provide task context, while a latent rollout of committed actions constructs the handoff context. An ordered Haar generator predicts pairwise averages and conditional differences with two forward evaluations of a shared action expert. During offline training, a frozen reference samples candidates under the same request and committed prefix. We rank these candidates by command continuity and train the policy with a reference-relative flow-energy objective. The trained policy generates continuations directly without online candidate ranking.</p>
+          <p>FluentAct improves task completion over BehaviorVLA on CALVIN, RoboTwin 2.0 Hard, and six real-world manipulation tasks, achieving a CALVIN average sequence length of 4.52. On LIBERO, it achieves 99.1% success and reduces handoff command jump and trend mismatch by 21.3% and 20.7%, respectively, relative to the variant without preference training. In a separate timing study in unpaced LIBERO simulation on an RTX 4090, its median request-to-handoff latency is 153 ms, 32.5% lower than native π<sub>0.5</sub>.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="handoff" class="section-block handoff-section" aria-labelledby="overview-title">
       <div class="page-width">
         <div class="section-heading">
@@ -84,13 +95,6 @@
           <h2 id="overview-title">What happens at handoff?</h2>
           <p class="section-intro">The robot continues executing commands while the policy predicts its next chunk. FluentAct conditions that prediction on the commands the robot will execute before handoff.</p>
         </div>
-        <figure class="paper-figure teaser-figure">
-          <a class="figure-zoom" href="static/images/teaser.png" data-lightbox data-caption="Asynchronous action handoffs in vanilla VLA and FluentAct." aria-label="Enlarge the asynchronous handoff overview figure">
-            <picture><source srcset="static/images/teaser.webp" type="image/webp"><img src="static/images/teaser.png" width="2663" height="1806" alt="Vanilla VLA can mismatch the outgoing command at handoff. FluentAct learns from lower-cost and higher-cost continuations offline, then generates a continuation using the committed action prefix online." fetchpriority="high" decoding="async"></picture>
-            <span class="zoom-hint" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/></svg> Enlarge</span>
-          </a>
-          <figcaption><strong>From independent chunks to execution-aware continuations.</strong> Candidates share the same request and committed prefix during training; deployment generates the continuation directly, without online candidate ranking.</figcaption>
-        </figure>
         <div class="handoff">
           <div class="handoff-tabs" role="tablist" aria-label="Handoff stages" hidden>
             <button type="button" class="handoff-tab" role="tab" id="tab-request" data-phase="request" aria-controls="panel-request">Request</button>

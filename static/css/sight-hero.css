@@ -176,7 +176,7 @@
 @media(max-width:768px) {
   .fa-topbar .nav-links {gap:clamp(10px,3vw,20px)}
   .fa-topbar .nav-links a {font-size:calc(.86 * var(--fa-unit))}
-  .fa-topbar .nav-links a:is([href="#overview"],[href="#handoff"],[href="#method"]) {display:none}
+  .fa-topbar .nav-links a:is([href="#overview"],[href="#abstract"],[href="#method"]) {display:none}
   .fa-paper-hero {padding-block:46px 32px}
   .fa-authors {font-size:calc(1.09 * var(--fa-unit))}
 }
