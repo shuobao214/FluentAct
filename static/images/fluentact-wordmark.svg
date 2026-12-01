@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 697 96" role="img" aria-label="FluentAct">
+  <defs><linearGradient id="arc" x2="100%" y2="0%"><stop stop-color="#1873ef"/><stop offset=".55" stop-color="#536df8"/><stop offset="1" stop-color="#a04edc"/></linearGradient></defs>
+  <g fill="#101d2b" transform="translate(24 5) skewX(-12)">
+    <path d="M0 84V0h64v15H18v20h40v15H18v34z"/>
+    <path d="M74 0h18v68h43v16H74z"/>
+    <path d="M143 0h18v52c0 13 4 18 16 18 13 0 17-5 17-18V0h18v52c0 24-12 34-35 34s-34-10-34-34z"/>
+    <path d="M225 0h63v15h-45v19h40v15h-40v20h47v15h-65z"/>
+    <path d="M301 84V0h19l31 53V0h18v84h-18l-32-53v53z"/>
+    <path d="M376 0h69v15h-25v69h-19V15h-25z"/>
+    <path fill-rule="evenodd" d="M437 84l32-84h21l33 84h-20l-7-19h-34l-7 19zm31-34h23l-11.6-33z"/>
+    <path d="M588 22q-8-8-19-8c-15 0-24 11-24 28s9 28 24 28q11 0 20-9l8 14q-11 11-29 11c-25 0-42-17-42-44S543-2 569-2q17 0 28 11z"/>
+    <path d="M604 0h66v15h-24v69h-18V15h-24z"/>
+  </g>
+  <path d="M7 67c64-21 135-35 198-33 60 1 101 19 171 20 79 1 180-12 267-34" fill="none" stroke="url(#arc)" stroke-width="4.1" stroke-linecap="round" transform="translate(0 6)"/>
+</svg>

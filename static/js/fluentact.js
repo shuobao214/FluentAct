@@ -41,19 +41,33 @@
 
   const copyButton = document.querySelector("[data-copy-citation]");
   const citation = document.getElementById("citation-text");
-  if (copyButton && citation && navigator.clipboard && window.isSecureContext) {
+  if (copyButton && citation) {
     copyButton.hidden = false;
     copyButton.addEventListener("click", async () => {
       const status = document.getElementById("copy-status");
+      status.textContent = "";
       try {
         await navigator.clipboard.writeText(citation.textContent.trim());
-        copyButton.textContent = "Copied";
-        status.textContent = "BibTeX citation copied to clipboard.";
-        window.setTimeout(() => { copyButton.textContent = "Copy BibTeX"; }, 2200);
+        status.textContent = "Copied!";
+        return;
       } catch {
-        status.textContent = "Could not copy automatically. Select the BibTeX text to copy it.";
-        copyButton.textContent = "Select text to copy";
+        // Local pages and embedded browsers may only allow copying a selection.
       }
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(citation);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      try {
+        if (document.execCommand("copy")) {
+          selection.removeAllRanges();
+          status.textContent = "Copied!";
+          return;
+        }
+      } catch {
+        // Keep the selected text available to the browser's Copy command.
+      }
+      status.textContent = "BibTeX selected. Use your browser’s Copy command.";
     });
   }
 
